@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C&L Design</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background: linear-gradient(to bottom, #fff7ed, #ffffff, #fef2f2);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #fed7aa;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo {
+      width: 52px; height: 52px; border-radius: 18px;
+      display:flex; align-items:center; justify-content:center;
+      color: white; font-weight: 800;
+      background: linear-gradient(135deg, #dc2626, #f97316, #facc15);
+      box-shadow: 0 8px 20px rgba(249,115,22,0.24);
+    }
+    .brand h1 { margin: 0; color: #b91c1c; font-size: 1.5rem; }
+    .brand p { margin: 2px 0 0; color: #c2410c; font-size: 0.95rem; }
+    nav ul {
+      display:flex; list-style:none; gap:22px; margin:0; padding:0;
+      font-weight: 600; color: #4b5563;
+    }
+    nav a:hover { color:#b91c1c; }
+    .hero {
+      background: linear-gradient(135deg, #fee2e2, #ffedd5, #fef9c3);
+      padding: 72px 0;
+    }
+    .hero-grid {
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items:center;
+    }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem;
+      color: #dc2626; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: clamp(2.3rem, 4vw, 4.4rem); margin: 0 0 18px; line-height: 1.05; }
+    .hero p { font-size: 1.08rem; line-height: 1.8; color:#4b5563; }
+    .card {
+      background: white; border: 1px solid #fed7aa; border-radius: 28px;
+      padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.07);
+    }
+    .feature-banner {
+      background: linear-gradient(90deg, #dc2626, #f97316);
+      color:white; border-radius: 22px; padding: 22px; margin-bottom:18px;
+    }
+    .feature-banner p, .process p { color: rgba(255,255,255,0.93); }
+    .mini-grid { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .mini {
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
+      border:1px solid #ffedd5;
+      border-radius: 18px; padding: 16px;
+    }
+    section { padding: 72px 0; }
+    .section-label {
+      text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem;
+      font-weight: 700; margin-bottom: 12px; color:#dc2626;
+    }
+    .section-title { font-size: 2.2rem; margin: 0 0 12px; }
+    .section-text { color:#4b5563; line-height:1.8; max-width: 760px; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top: 28px; }
+    .service, .profile, .portfolio-card {
+      background: linear-gradient(135deg, #ffffff, #fff7ed);
+      border:1px solid #fed7aa; border-radius: 26px; padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    .portfolio-image {
+      height: 160px; border-radius: 18px;
+      background: linear-gradient(135deg, #fecaca, #fed7aa, #fef08a);
+      margin-bottom: 18px;
+    }
+    .about {
+      background: linear-gradient(90deg, #fefce8, #ffffff, #fff7ed);
+      border-top:1px solid #fed7aa; border-bottom:1px solid #fed7aa;
+    }
+    .about-grid, .contact-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .profiles { display:grid; gap: 18px; }
+    .profile h4 { margin: 0 0 10px; font-size: 1.45rem; }
+    .muted { color:#6b7280; }
+    .process-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:18px; margin-top: 24px; }
+    .process {
+      border-radius: 24px; padding: 22px;
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      color:white; box-shadow: 0 10px 24px rgba(220,38,38,0.18);
+    }
+    .contact {
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #f97316);
+      color:white;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius: 28px; padding: 28px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+    }
+    .contact-card .logo { width: 46px; height: 46px; border-radius: 16px; background: rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.18); box-shadow:none; }
+    footer {
+      border-top:1px solid #fed7aa;
+      background: linear-gradient(90deg, #ffffff, #fff7ed);
+      color:#6b7280; padding: 22px 0;
+    }
+    .footer-row { display:flex; justify-content:space-between; gap: 18px; flex-wrap:wrap; }
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid, .grid-3, .process-grid { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { display:none; }
+    }
+    @media (max-width: 600px) {
+      .mini-grid { grid-template-columns: 1fr; }
+      .hero { padding: 52px 0; }
+      section { padding: 56px 0; }
+      .brand h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">C&L</div>
+        <div>
+          <h1>C&L Design</h1>
+          <p>Friendly website design for local businesses</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Website Design Studio</div>
+        <h2>Bright, welcoming websites that help businesses stand out.</h2>
+        <p>
+          C&L Design builds polished, mobile-friendly websites for businesses that want a stronger online
+          presence. We focus on clean design, clear information, and a colorful, professional look that helps
+          local businesses connect with more customers.
+        </p>
+      </div>
+      <div class="card">
+        <div class="feature-banner">
+          <div class="eyebrow" style="color:#fee2e2; margin-bottom:8px;">What we do</div>
+          <h3 style="margin:0 0 10px; font-size:1.6rem;">Professional website design for local brands</h3>
+          <p style="margin:0; line-height:1.7;">
+            From simple local business websites to polished service-based brands, we build online spaces that are
+            modern, easy to use, and made to leave a strong first impression.
+          </p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><strong>Easy to Use</strong><br><span class="muted">Simple layouts that help customers find what they need quickly.</span></div>
+          <div class="mini"><strong>Clean Layouts</strong><br><span class="muted">Modern sections that feel organized, welcoming, and professional.</span></div>
+          <div class="mini"><strong>Business Focused</strong><br><span class="muted">Built to help local businesses look credible and established.</span></div>
+          <div class="mini"><strong>Custom Feel</strong><br><span class="muted">Designed around your business, your goals, and your style.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-label">Services</div>
+      <h3 class="section-title">What C&L Design offers</h3>
+      <p class="section-text">
+        We help businesses build a professional online presence with websites that are attractive,
+        straightforward, and designed to support real growth.
+      </p>
+      <div class="grid-3">
+        <div class="service"><h4>Custom Website Design</h4><p class="section-text">Modern websites built around your business, your brand, and the way you want customers to see you.</p></div>
+        <div class="service"><h4>Mobile-Friendly Layouts</h4><p class="section-text">Clean, responsive designs that look strong on phones, tablets, laptops, and desktop screens.</p></div>
+        <div class="service"><h4>Business Information Setup</h4><p class="section-text">Clear sections for your services, hours, contact details, and anything customers need fast.</p></div>
+        <div class="service"><h4>Landing Pages</h4><p class="section-text">Simple one-page sites that help businesses promote offers, launches, or core services.</p></div>
+        <div class="service"><h4>Website Refreshes</h4><p class="section-text">Updated designs for businesses that want a more modern, polished, and trustworthy online look.</p></div>
+        <div class="service"><h4>Ongoing Updates</h4><p class="section-text">Help with changes, edits, and improvements so your site keeps looking current over time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div>
+        <div class="section-label">About</div>
+        <h3 class="section-title">A business built to help the community grow</h3>
+        <p class="section-text">
+          C&L Design is focused on helping businesses stand out with websites that look professional,
+          approachable, and easy to use. We believe a strong website should make a business look more
+          established, more trustworthy, and more welcoming to customers.
+        </p>
+        <p class="section-text">
+          Whether a business needs its first website or wants a better version of what it already has, we work
+          to create a polished result that fits the brand and keeps things simple for visitors.
+        </p>
+      </div>
+      <div class="profiles">
+        <div class="profile">
+          <div class="section-label" style="margin-bottom:8px;">Founder</div>
+          <h4 style="color:#b91c1c;">Cole Konek</h4>
+          <p class="section-text">
+            My name is Cole Konek, and I am a student at Ringgold High School. I am involved in extracurricular
+            activities and clubs that help improve our community, and I am also a member of the varsity football
+            team at Ringgold, along with my friend Lesley Nicolas. I started C&L Design to give back to my
+            community by helping local businesses grow and build a stronger presence online.
+          </p>
+        </div>
+        <div class="profile">
+          <div class="section-label" style="margin-bottom:8px; color:#ea580c;">Associate</div>
+          <h4 style="color:#ea580c;">Lesley Nicolas</h4>
+          <p class="section-text">
+            Hello, my name is Lesley Nicolas. I am involved in extracurricular activities such as Peer Jury and
+            the Ringgold High School football team. As someone who cares deeply about our town and wants to do
+            my part to make it better in any way possible, Cole and I started C&L Design to give back to the
+            local businesses that help make our community a better place.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-label">Portfolio</div>
+      <h3 class="section-title">Recent and sample work</h3>
+      <p class="section-text">
+        These examples show the kinds of websites C&L Design can create for local businesses. Each one is built
+        to feel polished, welcoming, and easy to use.
+      </p>
+      <div class="grid-3">
+        <div class="portfolio-card">
+          <div class="portfolio-image"></div>
+          <h4>Restaurant Website</h4>
+          <p class="section-text">A warm and welcoming layout built to highlight menus, hours, location, and contact information.</p>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-image"></div>
+          <h4>Barbershop Website</h4>
+          <p class="section-text">A polished design focused on services, business details, and giving customers a strong first impression.</p>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-image"></div>
+          <h4>Small Business Landing Page</h4>
+          <p class="section-text">A focused one-page website designed to introduce a brand and make it easy for people to reach out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-label" style="color:#ea580c;">Process</div>
+      <h3 class="section-title">How it works</h3>
+      <p class="section-text">The goal is to keep the process simple, clear, and easy for business owners from start to finish.</p>
+      <div class="process-grid">
+        <div class="process"><h4>1. Reach Out</h4><p>Tell us about your business, your goals, and the type of website you want.</p></div>
+        <div class="process"><h4>2. Plan It Out</h4><p>We organize the sections, style, and overall direction of the site.</p></div>
+        <div class="process"><h4>3. Build the Design</h4><p>We create a website that is clean, friendly, and easy for customers to use.</p></div>
+        <div class="process"><h4>4. Get It Ready</h4><p>Once everything looks right, your website is ready to be shared and used.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-grid">
+      <div>
+        <div class="section-label" style="color:#fee2e2;">Contact</div>
+        <h3 class="section-title" style="color:white;">Let’s build your business a better website</h3>
+        <p style="line-height:1.8; color: rgba(255,255,255,0.93); max-width:560px;">
+          If your business needs a cleaner, more professional online presence, C&L Design is ready to help.
+          Reach out directly to get started.
+        </p>
+      </div>
+      <div class="contact-card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <div class="logo">C&L</div>
+          <div>
+            <div style="font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; color:#fee2e2;">Business</div>
+            <div style="font-size:1.3rem; font-weight:700;">C&L Design</div>
+          </div>
+        </div>
+        <p><strong>Phone:</strong> <a href="tel:7249869217">724-986-9217</a></p>
+        <p><strong>Email:</strong> <a href="mailto:colek1410@icloud.com">colek1410@icloud.com</a></p>
+        <p><strong>Team:</strong><br>Cole Konek<br>Lesley Nicolas</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 C&L Design. All rights reserved.</div>
+      <div>Designed by Cole Konek and Lesley Nicolas.</div>
+    </div>
+  </footer>
+</body>
+</html>
